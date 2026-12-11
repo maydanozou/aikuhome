@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AikuHome – kodumasinad ja tarbeesemed</title>
+<meta name="claude:search" content="Prototype of a product showcase site for a small online shop selling used and open-box household appliances. It lists kitchen appliances, irons, lamps and pet items with price, condition and a button to the Yaga listing. The page has category tabs, brand filter chips, search and price sorting. Clean light layout with a teal accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: sticky top bar, category tabs, filter row, responsive product grid */
+:root{--bg:#f2f5f6;--card:#ffffff;--ink:#14232b;--muted:#5b6c75;--line:#d9e1e5;--accent:#0b6e8f;--accent-ink:#ffffff;--good:#1f7a4d;--warn:#8a5a00;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Instrument Sans","Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--card:#17262e;--ink:#e8f0f3;--muted:#9bb0ba;--line:#2a3d47;--accent:#4cc3e6;--accent-ink:#06222c;--good:#5fd196;--warn:#f0c15a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a20;--card:#17262e;--ink:#e8f0f3;--muted:#9bb0ba;--line:#2a3d47;--accent:#4cc3e6;--accent-ink:#06222c;--good:#5fd196;--warn:#f0c15a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:18px 16px 0}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.brand p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+.tab{font:600 15px var(--body);padding:10px 16px;border:0;background:none;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.tab:disabled{opacity:.45;cursor:not-allowed}
+.tab small{font-weight:500;margin-left:4px}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <h1>AikuHome</h1>
+      <p>Kasutatud ja avatud pakendiga kodumasinad. Ost ja tarne käivad läbi Yaga.</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Kategooriad" id="tabs"></nav>
+  </div>
+</header>
+
+<style>
+.tools{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 220px;min-width:0;padding:10px 12px;font:16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sort{padding:10px 12px;font:16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 14px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.count{color:var(--muted);font-size:14px}
+</style>
+<section class="tools" aria-label="Filtrid">
+  <div class="row">
+    <label for="q" class="count" style="display:none">Otsi</label>
+    <input id="q" class="search" type="search" placeholder="Otsi mudelit, nt Rowenta DX1635">
+    <label for="sort" class="count" style="display:none">Järjestus</label>
+    <select id="sort" class="sort">
+      <option value="brand">Mark A–Z</option>
+      <option value="asc">Hind: odavamad enne</option>
+      <option value="desc">Hind: kallimad enne</option>
+    </select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Margid"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+</section>
+
+<style>
+.grid{max-width:1180px;margin:0 auto;padding:0 16px 40px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.ph{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,var(--line),var(--bg));display:grid;place-items:center;color:var(--muted);font:800 34px var(--display)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.body{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font:800 22px var(--display);font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.new{color:var(--good);border-color:var(--good)}
+.pill.mid{color:var(--warn);border-color:var(--warn)}
+.buy{display:block;text-align:center;text-decoration:none;font-weight:600;padding:10px;border-radius:8px;background:var(--accent);color:var(--accent-ink)}
+.buy:hover{filter:brightness(1.08)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+</style>
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Prototüüp. Hinnad ja saadavus pärinevad Yaga kuulutustest ja võivad muutuda. Ostmiseks avaneb kuulutus Yagas.</footer>
+
+<script>
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const DATA=/*__DATA__*/[];
+const BRANDS=["Ariete","Braun","Philips","Tefal","Rowenta","Russell Hobbs","Imetec","Calor","Girmi","Severin","Easyou","Tower","AEG","SteamOne","Senya","Zeegma","Alpina","Adler","Viafexna","Bosch","Moulinex","Cecotec","Bestron","Princess","Tristar","Domo","Black+Decker","Beper","Behome","Kenwood","Emsa","Mepal","Bialetti","Tognana","Melitta","NutriBullet","Ninja","Hunter","Trixie","Emerio","Lagrange","Amazon Basics","Olega","Grifema","Krups","Clatronic","H.Koenig","Savlot","Petcare","Bear","SEB","Taurus","Zilan","Little Balance"];
+function brandOf(t){return BRANDS.find(b=>t.toLowerCase().startsWith(b.toLowerCase()))||"Muu"}
+const ITEMS=DATA.map(([s,t,p,c,i,cat])=>({s,t,p,c,i,cat,brand:brandOf(t)}));
+const CATS=[{id:"iron",name:"Ütüd"},{id:"steam",name:"Aurutid ja vertikaalütüd"},{id:"kann",name:"Veekeetjad"},{id:"blend",name:"Blenderid ja mikserid"},{id:"kohv",name:"Kohvimasinad"},{id:"tost",name:"Röstrid, grillid ja vahvlid"},{id:"hakk",name:"Hakkijad"},{id:"citrus",name:"Tsitruspressid"},{id:"frit",name:"Fritüürid"},{id:"tolm",name:"Tolmuimejad"},{id:"termos",name:"Termosed ja pudelid"},{id:"lamp",name:"Lambid"},{id:"koer",name:"Koeratooted"}];
+const st={cat:"iron",brand:null,q:"",sort:"brand"};
+const $=id=>document.getElementById(id);
+function fmt(p){return (p%1?p.toFixed(2).replace(".",","):p)+" €"}
+function renderTabs(){$("tabs").innerHTML=CATS.map(c=>{const n=ITEMS.filter(x=>x.cat===c.id).length;return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${st.cat===c.id}" ${c.soon?"disabled":""}>${c.name}<small>${c.soon?"tulekul":n}</small></button>`}).join("")}
+function renderChips(){const list=ITEMS.filter(x=>x.cat===st.cat);const counts={};list.forEach(x=>counts[x.brand]=(counts[x.brand]||0)+1);const bs=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);$("chips").innerHTML=`<button class="chip" data-b="" aria-pressed="${!st.brand}">Kõik</button>`+bs.map(b=>`<button class="chip" data-b="${b}" aria-pressed="${st.brand===b}">${b} ${counts[b]}</button>`).join("")}
+function pillClass(c){return c==="Uus"||c==="Uueväärne"?"new":c==="Keskmine"?"mid":""}
+function renderGrid(){let l=ITEMS.filter(x=>x.cat===st.cat&&(!st.brand||x.brand===st.brand)&&x.t.toLowerCase().includes(st.q.toLowerCase()));
+if(st.sort==="asc")l.sort((a,b)=>a.p-b.p||a.t.localeCompare(b.t));else if(st.sort==="desc")l.sort((a,b)=>b.p-a.p||a.t.localeCompare(b.t));else l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.t.localeCompare(b.t));
+$("count").textContent=l.length+" toodet";
+$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${x.c}</span></div><a class="buy" href="https://www.yaga.ee/aikuhome/toode/${x.s}" target="_blank" rel="noopener">Osta Yagas</a></div></article>`).join(""):`<div class="empty">Sellist toodet ei leitud.</div>`}
+function renderAll(){renderTabs();renderChips();renderGrid()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b||b.disabled)return;st.cat=b.dataset.id;st.brand=null;renderAll()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.brand=b.dataset.b||null;renderChips();renderGrid()});
+$("q").addEventListener("input",e=>{st.q=e.target.value;renderGrid()});
+$("sort").addEventListener("change",e=>{st.sort=e.target.value;renderGrid()});
+renderAll();
+</script>
+</body>
+</html>
