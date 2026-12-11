@@ -21,3 +21,19 @@ export function classify(slug, title){
   const r = RULES.find(([,re]) => re.test(title));
   return r ? r[0] : null;
 }
+
+export const CATS = [
+  { id: "iron", name: "Triikraudad" },
+  { id: "steam", name: "Aurutid ja vertikaaltriikraud" },
+  { id: "kann", name: "Veekeetjad" },
+  { id: "blend", name: "Blenderid ja mikserid" },
+  { id: "kohv", name: "Kohvimasinad" },
+  { id: "tost", name: "Röstrid, grillid ja vahvlid" },
+  { id: "hakk", name: "Hakkijad" },
+  { id: "citrus", name: "Tsitruspressid" },
+  { id: "frit", name: "Fritüürid" },
+  { id: "tolm", name: "Tolmuimejad" },
+  { id: "termos", name: "Termosed ja pudelid" },
+  { id: "lamp", name: "Lambid" },
+  { id: "koer", name: "Koeratooted" },
+];

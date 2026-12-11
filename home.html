@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="et">
+<head>
+<title>AikuHome – kodumasinad soodsa hinnaga</title>
+<meta name="description" content="AikuHome: triikraudad, veekeetjad, blenderid, kohvimasinad ja muud kodumasinad soodsa hinnaga. Testitud ja töökorras. Osta Yagast või otse arvega. Tallinn.">
+<meta property="og:title" content="AikuHome – kodumasinad soodsa hinnaga">
+<meta property="og:description" content="Testitud ja töökorras kodumasinad. Osta Yagast või otse arvega.">
+<meta property="og:image" content="{{LOGO}}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="{{LOGO}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{{CSS}}</style>
+<style>
+.hero{padding:48px 0 28px}
+.hero .two{display:grid;gap:32px;grid-template-columns:1.25fr .75fr;align-items:center}
+@media (max-width:760px){.hero .two{grid-template-columns:1fr}.hero-logo{order:-1;justify-self:start}}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:52ch;margin:16px 0 0}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-logo{width:min(260px,60vw);aspect-ratio:1;border-radius:50%;background:var(--cream);padding:8px;justify-self:center;box-shadow:0 18px 50px -20px rgba(29,58,79,.45)}
+.hero-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.trust{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:34px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.trust b{display:block;font:800 22px var(--display);color:var(--navy)}
+.trust span{color:var(--muted);font-size:14px}
+section.blk{padding:34px 0 0;scroll-margin-top:calc(var(--hh) + 8px)}
+section.blk>.wrap>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px -16px rgba(29,58,79,.5)}
+.tile .im{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;position:relative}
+.tile .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tile .tx{padding:12px 14px 14px}
+.tile b{display:block;font:700 16px var(--display);line-height:1.25}
+.tile small{color:var(--muted);font-size:13px}
+.more{margin-top:20px}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step .tag{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.step b{display:block;font:700 19px var(--display);margin-bottom:6px}
+.step p{margin:0;color:var(--muted)}
+.step a{color:var(--accent);font-weight:600}
+.ship{margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent)}
+.contact-grid{display:grid;gap:16px;grid-template-columns:1.2fr .8fr;align-items:start}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h3{font-size:20px;margin-bottom:6px}
+.box p{color:var(--muted);margin:0 0 12px}
+.box label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.box input,.box textarea{width:100%;padding:11px 12px;font:16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.box textarea{min-height:110px;resize:vertical}
+.box button{margin-top:16px;padding:13px 24px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 16px var(--body);cursor:pointer}
+.msg{margin-top:12px;font-weight:600}
+.hp{position:absolute;left:-9999px}
+.wa{display:inline-block;margin-top:6px;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;background:#1f9d55;color:#fff}
+</style>
+</head>
+<body>
+{{HEADER}}
+<section class="hero"><div class="wrap two">
+  <div>
+    <h1>Kodumasinad <em>soodsa hinnaga</em></h1>
+    <p class="lead">Triikraudad, veekeetjad, blenderid, kohvimasinad ja palju muud. Kõik tooted on testitud ja töökorras. Osta Yagast või otse arvega.</p>
+    <div class="acts"><a class="btn" href="tooted.html">Vaata tooteid</a><a class="btn ghost" href="#kuidas-osta">Kuidas osta</a></div>
+  </div>
+  <div class="hero-logo"><img src="{{LOGO}}" alt="AikuHome logo"></div>
+</div>
+<div class="wrap"><div class="trust">
+  <div><b>750+</b><span>müüdud toodet Yagas</span></div>
+  <div><b>5,0 ★</b><span>120 ostja hinnangut</span></div>
+  <div><b>Testitud</b><span>kõik tooted töökorras</span></div>
+  <div><b>Tallinn</b><span>kätte saab ka Haaberstis</span></div>
+</div></div></section>
+
+<section class="blk" id="tooted"><div class="wrap">
+  <h2>Vaata tooteid</h2>
+  <p class="sub">Vali kategooria ja vaata kõiki saadaolevaid tooteid.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="more"><a class="btn" href="tooted.html">Kõik tooted</a></div>
+</div></section>
+
+<section class="blk" id="kuidas-osta"><div class="wrap">
+  <h2>Kuidas osta</h2>
+  <p class="sub">Kaks võimalust, saatmine on mõlemal juhul sama.</p>
+  <div class="steps">
+    <div class="step"><span class="tag">Variant 1</span><b>Osta Yagast</b><p>Vali toode ja vajuta „Osta Yagas“. Tellimus, makse ja ostukaitse käivad läbi Yaga.</p></div>
+    <div class="step"><span class="tag">Variant 2</span><b>Osta otse, ilma Yaga tasuta</b><p>Kirjuta meile <a href="#kontakt">kontaktivormi</a> kaudu. Saadame arve ja lepime ostu kokku otse.</p></div>
+  </div>
+  <div class="ship"><b>Saatmine</b> mõlemal juhul Unisendi pakiautomaati hinnaga 2,02&nbsp;€. Soovi korral saab toote kätte ka Haaberstis, Tallinnas.</div>
+</div></section>
+
+<section class="blk" id="kontakt"><div class="wrap">
+  <h2>Kontakt</h2>
+  <p class="sub">Küsimus, arve soov või vaja toote kohta rohkem fotosid? Kirjuta meile.</p>
+  <div class="contact-grid">
+    <div class="box" id="formbox" hidden>
+      <h3>Saada sõnum</h3>
+      <p>Lisa palun toote nimi või Yaga link.</p>
+      <form id="cform">
+        <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off">
+        <label for="cn">Nimi</label><input id="cn" name="name" required>
+        <label for="ce">E-post</label><input id="ce" name="email" type="email" required>
+        <label for="cm">Sõnum</label><textarea id="cm" name="message" required placeholder="Nt: Soovin osta toote … ja palun arve."></textarea>
+        <button type="submit">Saada</button>
+        <div class="msg" id="cmsg" role="status"></div>
+      </form>
+    </div>
+    <div class="box">
+      <h3>Fotod ja videod</h3>
+      <p>Soovid toote kohta lisafotosid või videot? Kirjuta WhatsAppis.</p>
+      <a class="wa" href="https://wa.me/37256742027" target="_blank" rel="noopener">WhatsApp +372 5674 2027</a>
+    </div>
+  </div>
+</div></section>
+{{FOOTER}}
+<script>
+const WEB3FORMS_KEY="{{WEB3FORMS_KEY}}";
+const CATINFO=/*__CATINFO__*/[];
+document.getElementById("tiles").innerHTML=CATINFO.map(c=>`<a class="tile" href="tooted.html#${c.id}"><div class="im"><img loading="lazy" alt="" src="https://images.yaga.ee/${c.s}/${c.i}.jpeg?s=400" onerror="this.remove()"></div><div class="tx"><b>${c.name}</b><small>${c.n} toodet</small></div></a>`).join("");
+(function(){if(!WEB3FORMS_KEY)return;document.getElementById("formbox").hidden=false;
+const f=document.getElementById("cform"),m=document.getElementById("cmsg");
+f.addEventListener("submit",async e=>{e.preventDefault();m.textContent="Saadan…";const d=Object.fromEntries(new FormData(f));d.access_key=WEB3FORMS_KEY;d.subject="AikuHome: arve / küsimus";d.from_name="AikuHome sait";
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});const j=await r.json();if(j.success){m.textContent="Aitäh! Saime sõnumi kätte ja vastame peagi.";f.reset()}else{m.textContent="Saatmine ebaõnnestus. Proovi hiljem uuesti."}}catch(x){m.textContent="Saatmine ebaõnnestus. Proovi hiljem uuesti."}})})();
+</script>
+</body>
+</html>

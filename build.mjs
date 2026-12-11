@@ -64,12 +64,24 @@ for (const x of live) {
 console.log("saidil:", rows.length, JSON.stringify(counts));
 if (rows.length < 50) throw new Error("Klassifitseeritud ridu liiga vähe");
 
-// 4) kirjuta leht (HTML-turvaline JSON)
-const json = JSON.stringify(rows).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028|\u2029/g, "");
-let html = fs.readFileSync("template.html", "utf8");
-html = html.replace("/*__DATA__*/[]", json);
-const stamp = new Date().toLocaleString("et-EE", { timeZone: "Europe/Tallinn" });
-html = html.replace("</body>", `<!-- uuendatud ${stamp} -->\n</body>`);
+// 4) kirjuta lehed: index.html (avaleht) ja tooted.html (kataloog)
+import { CATS } from "./classify.mjs";
+const safe = o => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028|\u2029/g, "");
+const read = f => fs.readFileSync(f, "utf8");
 fs.mkdirSync("dist", { recursive: true });
-fs.writeFileSync("dist/index.html", html);
+
+// logo: kui repos on logo.png/jpg/webp, kasutame seda, muidu Yaga profiilipilti
+let logo = "https://images.yaga.ee/_user_profile_pictures/8335458-3c36bd0954752537d74f9dc321b30f1e.jpeg?s=300";
+for (const ext of ["png", "jpg", "jpeg", "webp", "svg"]) {
+  if (fs.existsSync(`logo.${ext}`)) { fs.copyFileSync(`logo.${ext}`, `dist/logo.${ext}`); logo = `logo.${ext}`; break; }
+}
+const key = (process.env.WEB3FORMS_KEY || (fs.existsSync("contact-key.txt") ? read("contact-key.txt") : "")).replace(/[^A-Za-z0-9-]/g, "");
+const compose = html => html.replace("{{CSS}}", read("shared.css")).replace("{{HEADER}}", read("header.html")).replace("{{FOOTER}}", read("footer.html")).replaceAll("{{LOGO}}", logo).replace("{{WEB3FORMS_KEY}}", key);
+
+const usedCats = CATS.filter(c => counts[c.id]);
+const catinfo = usedCats.map(c => { const f = rows.find(r => r[5] === c.id && r[4]); return { id: c.id, name: c.name, n: counts[c.id], s: f?.[0] || "", i: f?.[4] || "" }; });
+
+fs.writeFileSync("dist/index.html", compose(read("home.html")).replace("/*__CATINFO__*/[]", safe(catinfo)));
+fs.writeFileSync("dist/tooted.html", compose(read("catalog.html")).replace("/*__DATA__*/[]", safe(rows)).replace("/*__CATS__*/[]", safe(usedCats)));
 fs.writeFileSync("dist/.nojekyll", "");
+console.log("kirjutatud: index.html, tooted.html");
