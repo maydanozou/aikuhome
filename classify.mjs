@@ -14,7 +14,7 @@ export const RULES = [
   ["kann",   /veekeetja/i],
   ["hakk",   /hakk|haki?ja|chop|moulinette|minilõikur/i],
   ["steam",  /Steam Gun|Steamer|aurutaja|riieteauruti|rõivaauruti|triikimisjaam|aurutriikija|vertikaalne|Duetto/i],
-  ["iron",   /ütü|triikraud|reisiraud|aurustumisraud|Steam Iron/i],
+  ["iron",   /(?<![\p{L}\p{N}])ütü(?![\p{L}\p{N}])|triikraud|reisiraud|aurustumisraud|Steam Iron/iu],
 ];
 export function classify(slug, title){
   if (EXCLUDE_SLUGS.has(slug) || EXCLUDE.test(title)) return null;
@@ -23,7 +23,7 @@ export function classify(slug, title){
 }
 
 export const CATS = [
-  { id: "iron", name: "Triikraudad" },
+  { id: "iron", name: "Triikrauad" },
   { id: "steam", name: "Aurutid ja vertikaaltriikraud" },
   { id: "kann", name: "Veekeetjad" },
   { id: "blend", name: "Blenderid ja mikserid" },

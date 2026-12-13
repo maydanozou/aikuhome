@@ -41,6 +41,10 @@
 .price{font:800 22px var(--display);font-variant-numeric:tabular-nums}
 .buy{display:block;text-align:center;text-decoration:none;font-weight:700;padding:11px;border-radius:8px;background:var(--accent);color:var(--accent-ink)}
 .buy:hover{filter:brightness(1.08)}
+.ask{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:14px;padding:9px;border-radius:8px;border:1.5px solid var(--line);color:var(--ink)}
+.ask:hover{border-color:var(--accent);color:var(--accent)}
+.ask:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.acts{display:grid;gap:8px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .note{margin-top:26px;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);color:var(--muted);font-size:15px}
 .note a{color:var(--accent);font-weight:600}
@@ -71,6 +75,7 @@
 {{FOOTER}}
 <script>
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const SITE=/*__SITE__*/{};
 const DATA=/*__DATA__*/[];
 const BRANDS=["Ariete","Braun","Philips","Tefal","Rowenta","Russell Hobbs","Imetec","Calor","Girmi","Severin","Easyou","Tower","AEG","SteamOne","Senya","Zeegma","Alpina","Adler","Viafexna","Bosch","Moulinex","Cecotec","Bestron","Princess","Tristar","Domo","Black+Decker","Beper","Behome","Kenwood","Emsa","Mepal","Bialetti","Tognana","Melitta","NutriBullet","Ninja","Hunter","Trixie","Emerio","Lagrange","Amazon Basics","Olega","Grifema","Krups","Clatronic","H.Koenig","Savlot","Petcare","Bear","SEB","Taurus","Zilan","Little Balance"];
 function brandOf(t){return BRANDS.find(b=>t.toLowerCase().startsWith(b.toLowerCase()))||"Muu"}
@@ -83,11 +88,12 @@ function fmt(p){return (p%1?p.toFixed(2).replace(".",","):p)+" €"}
 function renderTabs(){$("tabs").innerHTML=CATS.map(c=>{const n=ITEMS.filter(x=>x.cat===c.id).length;return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${st.cat===c.id}">${c.name}<small>${n}</small></button>`}).join("")}
 function renderChips(){const list=ITEMS.filter(x=>x.cat===st.cat);const counts={};list.forEach(x=>counts[x.brand]=(counts[x.brand]||0)+1);const bs=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);$("chips").innerHTML=`<button class="chip" data-b="" aria-pressed="${!st.brand}">Kõik <span class="n">${list.length}</span></button>`+bs.map(b=>`<button class="chip" data-b="${esc(b)}" aria-pressed="${st.brand===b}">${esc(b)} <span class="n">${counts[b]}</span></button>`).join("")}
 function pillClass(c){return c==="Uus"||c==="Uueväärne"?"new":c==="Keskmine"?"mid":""}
+function askUrl(x){return "mailto:"+SITE.email+"?subject="+encodeURIComponent("Arve: "+x.t)+"&body="+encodeURIComponent("Tere! Soovin arvet tootele: "+x.t+"\n"+SITE.yaga+"/toode/"+x.s+"\n")}
 function matchQ(x){const w=st.q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return true;const h=(x.t+" "+x.brand+" "+x.c).toLowerCase();return w.every(s=>h.includes(s))}
 function renderGrid(){let l=ITEMS.filter(x=>x.cat===st.cat&&(!st.brand||x.brand===st.brand)&&matchQ(x));
 if(st.sort==="asc")l.sort((a,b)=>a.p-b.p||a.t.localeCompare(b.t));else if(st.sort==="desc")l.sort((a,b)=>b.p-a.p||a.t.localeCompare(b.t));else l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.t.localeCompare(b.t));
 $("count").textContent=l.length+" toodet";
-$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(x.c)}</span></div><a class="buy" href="https://www.yaga.ee/aikuhome/toode/${x.s}" target="_blank" rel="noopener">Osta Yagas</a></div></article>`).join(""):`<div class="empty">Sellist toodet ei leitud.</div>`}
+$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(x.c)}</span></div><div class="acts"><a class="buy" href="${SITE.yaga}/toode/${x.s}" target="_blank" rel="noopener">Osta Yagas</a><a class="ask" href="${askUrl(x)}">Küsi arvet</a></div></div></article>`).join(""):`<div class="empty">Sellist toodet ei leitud.</div>`}
 function scrollTab(){const nav=$("tabs"),t=nav.querySelector('.tab[aria-selected="true"]');if(!t)return;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;nav.scrollTo({left:Math.max(0,t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2),behavior:reduce?"auto":"smooth"})}
 function renderAll(){renderTabs();renderChips();renderGrid();scrollTab()}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;st.cat=b.dataset.id;st.brand=null;history.replaceState(null,"","#"+st.cat);renderAll();if(e.detail===0)$("tabs").querySelector('.tab[aria-selected="true"]')?.focus({preventScroll:true})});

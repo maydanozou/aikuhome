@@ -37,3 +37,4 @@ footer.site a{color:var(--ink);font-weight:600}
 .tab:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
 .chip:focus-visible{border-radius:999px;outline-offset:2px}
 .buy:focus-visible,.btn:focus-visible,.cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer.site .wrap>div{line-height:1.7}

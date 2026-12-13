@@ -1,6 +1,7 @@
 // Tõmbab AikuHome Yaga kuulutused, klassifitseerib ja kirjutab dist/index.html
 import fs from "node:fs";
-import { classify } from "./classify.mjs";
+import { classify, CATS } from "./classify.mjs";
+import { SITE } from "./config.mjs";
 
 const SHOP = 8317523, BASE = "https://www.yaga.ee";
 const CACHE_FILE = process.env.CACHE_FILE || ".cache/details.json";
@@ -65,7 +66,6 @@ console.log("saidil:", rows.length, JSON.stringify(counts));
 if (rows.length < 50) throw new Error("Klassifitseeritud ridu liiga vähe");
 
 // 4) kirjuta lehed: index.html (avaleht) ja tooted.html (kataloog)
-import { CATS } from "./classify.mjs";
 const safe = o => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028|\u2029/g, "");
 const read = f => fs.readFileSync(f, "utf8");
 fs.mkdirSync("dist", { recursive: true });
@@ -76,12 +76,23 @@ for (const ext of ["png", "jpg", "jpeg", "webp", "svg"]) {
   if (fs.existsSync(`logo.${ext}`)) { fs.copyFileSync(`logo.${ext}`, `dist/logo.${ext}`); logo = `logo.${ext}`; break; }
 }
 const key = (process.env.WEB3FORMS_KEY || (fs.existsSync("contact-key.txt") ? read("contact-key.txt") : "")).replace(/[^A-Za-z0-9-]/g, "");
-const compose = html => html.replace("{{CSS}}", read("shared.css")).replace("{{HEADER}}", read("header.html")).replace("{{FOOTER}}", read("footer.html")).replaceAll("{{LOGO}}", logo).replace("{{WEB3FORMS_KEY}}", key);
+const ogLogo = /^https?:/.test(logo) ? logo : `https://aikuhome.ee/${logo}`;
+const tokens = {
+  "{{NAME}}": SITE.name, "{{COMPANY}}": SITE.company, "{{EMAIL}}": SITE.email, "{{PHONE}}": SITE.phone, "{{PHONE_TEXT}}": SITE.phoneText,
+  "{{WA_URL}}": `https://wa.me/${SITE.phone.replace(/\D/g, "")}?text=${encodeURIComponent(SITE.whatsappText)}`,
+  "{{FACEBOOK}}": SITE.facebook, "{{YAGA}}": SITE.yaga, "{{AIKUPRINT}}": SITE.aikuprint, "{{SITE_URL}}": SITE.url, "{{LOGO_ABS}}": ogLogo,
+};
+const compose = html => {
+  html = html.replace(/(property="og:image" content=")\{\{LOGO\}\}/g, `$1${ogLogo}`).replace("{{CSS}}", read("shared.css")).replace("{{HEADER}}", read("header.html")).replace("{{FOOTER}}", read("footer.html")).replaceAll("{{LOGO}}", logo).replace("{{WEB3FORMS_KEY}}", key);
+  for (const [k, v] of Object.entries(tokens)) html = html.replaceAll(k, v);
+  return html;
+};
+const siteJs = safe({ email: SITE.email, yaga: SITE.yaga });
 
 const usedCats = CATS.filter(c => counts[c.id]);
 const catinfo = usedCats.map(c => { const f = rows.find(r => r[5] === c.id && r[4]); return { id: c.id, name: c.name, n: counts[c.id], s: f?.[0] || "", i: f?.[4] || "" }; });
 
 fs.writeFileSync("dist/index.html", compose(read("home.html")).replace("/*__CATINFO__*/[]", safe(catinfo)));
-fs.writeFileSync("dist/tooted.html", compose(read("catalog.html")).replace("/*__DATA__*/[]", safe(rows)).replace("/*__CATS__*/[]", safe(usedCats)));
+fs.writeFileSync("dist/tooted.html", compose(read("catalog.html")).replace("/*__DATA__*/[]", safe(rows)).replace("/*__CATS__*/[]", safe(usedCats)).replace("/*__SITE__*/{}", siteJs));
 fs.writeFileSync("dist/.nojekyll", "");
 console.log("kirjutatud: index.html, tooted.html");
