@@ -2,9 +2,10 @@
 <html lang="et">
 <head>
 <title>AikuHome – kodumasinad soodsa hinnaga</title>
-<meta name="description" content="AikuHome: triikraudad, veekeetjad, blenderid, kohvimasinad ja muud kodumasinad soodsa hinnaga. Testitud ja töökorras. Osta Yagast või otse arvega. Tallinn.">
+<meta name="description" content="AikuHome: triikrauad, veekeetjad, blenderid, kohvimasinad ja muud kodumasinad soodsa hinnaga. Testitud ja töökorras. Osta Yagast või otse arvega. Tallinn.">
 <meta property="og:title" content="AikuHome – kodumasinad soodsa hinnaga">
 <meta property="og:description" content="Testitud ja töökorras kodumasinad. Osta Yagast või otse arvega.">
+<meta property="og:url" content="https://aikuhome.ee/">
 <meta property="og:image" content="{{LOGO}}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,9 +25,11 @@
 .hero-logo{width:min(260px,60vw);aspect-ratio:1;border-radius:50%;background:var(--cream);padding:8px;justify-self:center;box-shadow:0 18px 50px -20px rgba(29,58,79,.45)}
 .hero-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .trust{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:34px}
-.trust div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.trust b{display:block;font:800 22px var(--display);color:var(--navy)}
-.trust span{color:var(--muted);font-size:14px}
+.trust div{display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:16px 18px}
+.trust b{font:800 clamp(22px,3vw,28px)/1.1 var(--display);letter-spacing:-.01em;color:var(--navy)}
+.trust b i{font-style:normal;color:var(--accent)}
+.trust span{color:var(--muted);font-size:14px;line-height:1.35}
+@media (max-width:760px){.trust{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}.trust div{padding:13px 14px}.trust b{font-size:21px}.trust span{font-size:13px}}
 section.blk{padding:34px 0 0;scroll-margin-top:calc(var(--hh) + 8px)}
 section.blk>.wrap>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
 section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
@@ -56,6 +59,7 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
 .box textarea{min-height:110px;resize:vertical}
 .box button{margin-top:16px;padding:13px 24px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 16px var(--body);cursor:pointer}
 .msg{margin-top:12px;font-weight:600}
+.box p.fine{margin:14px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .hp{position:absolute;left:-9999px}
 .wa{display:inline-block;margin-top:6px;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;background:#1f9d55;color:#fff}
 </style>
@@ -65,14 +69,14 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
 <section class="hero"><div class="wrap two">
   <div>
     <h1>Kodumasinad <em>soodsa hinnaga</em></h1>
-    <p class="lead">Triikraudad, veekeetjad, blenderid, kohvimasinad ja palju muud. Kõik tooted on testitud ja töökorras. Osta Yagast või otse arvega.</p>
+    <p class="lead">Tagastatud ja avatud pakendiga kodumasinad: triikrauad, veekeetjad, blenderid, kohvimasinad ja muud tarbeesemed. Kõik testitud ja töökorras. Osta Yagast või otse arvega.</p>
     <div class="acts"><a class="btn" href="tooted.html">Vaata tooteid</a><a class="btn ghost" href="#kuidas-osta">Kuidas osta</a></div>
   </div>
   <div class="hero-logo"><img src="{{LOGO}}" alt="AikuHome logo"></div>
 </div>
 <div class="wrap"><div class="trust">
   <div><b>750+</b><span>müüdud toodet Yagas</span></div>
-  <div><b>5,0 ★</b><span>120 ostja hinnangut</span></div>
+  <div><b>5,0 <i>★</i></b><span>120 ostja hinnangut</span></div>
   <div><b>Testitud</b><span>kõik tooted töökorras</span></div>
   <div><b>Tallinn</b><span>kätte saab ka Haaberstis</span></div>
 </div></div></section>
@@ -89,7 +93,7 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
   <p class="sub">Kaks võimalust, saatmine on mõlemal juhul sama.</p>
   <div class="steps">
     <div class="step"><span class="tag">Variant 1</span><b>Osta Yagast</b><p>Vali toode ja vajuta „Osta Yagas“. Tellimus, makse ja ostukaitse käivad läbi Yaga.</p></div>
-    <div class="step"><span class="tag">Variant 2</span><b>Osta otse, ilma Yaga tasuta</b><p>Kirjuta meile <a href="#kontakt">kontaktivormi</a> kaudu. Saadame arve ja lepime ostu kokku otse.</p></div>
+    <div class="step"><span class="tag">Variant 2</span><b>Osta otse arvega (ilma Yaga tasuta)</b><p>Kirjuta meile <a href="#kontakt">kontaktivormi</a> kaudu. Saadame arve ja lepime ostu kokku otse.</p></div>
   </div>
   <div class="ship"><b>Saatmine</b> mõlemal juhul Unisendi pakiautomaati hinnaga 2,02&nbsp;€. Soovi korral saab toote kätte ka Haaberstis, Tallinnas.</div>
 </div></section>
@@ -105,9 +109,10 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
         <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off">
         <label for="cn">Nimi</label><input id="cn" name="name" required>
         <label for="ce">E-post</label><input id="ce" name="email" type="email" required>
-        <label for="cm">Sõnum</label><textarea id="cm" name="message" required placeholder="Nt: Soovin osta toote … ja palun arve."></textarea>
+        <label for="cm">Sõnum</label><textarea id="cm" name="message" required placeholder="Nt: Soovin osta [toote nimi või Yaga link] ja palun arvet."></textarea>
         <button type="submit">Saada</button>
         <div class="msg" id="cmsg" role="status"></div>
+        <p class="fine">Arve- ja küsimuspäringutele vastame e-posti teel. Saatmine: Unisend 2,02&nbsp;€ või kättesaamine kohapeal (Haabersti, Tallinn).</p>
       </form>
     </div>
     <div class="box">
@@ -121,7 +126,7 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
 <script>
 const WEB3FORMS_KEY="{{WEB3FORMS_KEY}}";
 const CATINFO=/*__CATINFO__*/[];
-document.getElementById("tiles").innerHTML=CATINFO.map(c=>`<a class="tile" href="tooted.html#${c.id}"><div class="im"><img loading="lazy" alt="" src="https://images.yaga.ee/${c.s}/${c.i}.jpeg?s=400" onerror="this.remove()"></div><div class="tx"><b>${c.name}</b><small>${c.n} toodet</small></div></a>`).join("");
+document.getElementById("tiles").innerHTML=CATINFO.map(c=>`<a class="tile" href="tooted.html#${c.id}"><div class="im">${c.s&&c.i?`<img loading="lazy" alt="" src="https://images.yaga.ee/${c.s}/${c.i}.jpeg?s=400" onerror="this.remove()">`:""}</div><div class="tx"><b>${c.name}</b><small>${c.n} toodet</small></div></a>`).join("");
 (function(){if(!WEB3FORMS_KEY)return;document.getElementById("formbox").hidden=false;
 const f=document.getElementById("cform"),m=document.getElementById("cmsg");
 f.addEventListener("submit",async e=>{e.preventDefault();m.textContent="Saadan…";const d=Object.fromEntries(new FormData(f));d.access_key=WEB3FORMS_KEY;d.subject="AikuHome: arve / küsimus";d.from_name="AikuHome sait";
