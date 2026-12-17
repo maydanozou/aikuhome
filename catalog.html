@@ -16,11 +16,23 @@
 <style>
 .pagehead{padding:26px 16px 14px}
 .pagehead h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
-.catnav{background:var(--card);border-bottom:1px solid var(--line);border-top:1px solid var(--line);position:sticky;top:var(--hh);z-index:20}
-.tabs{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
-.tab{font:600 15px var(--body);padding:12px 16px;border:0;background:none;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
-.tab small{font-weight:500;margin-left:4px}
+.layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:24px;align-items:start}
+.layout>main{min-width:0}
+.catnav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:16px;position:sticky;top:calc(var(--hh) + 12px);max-height:calc(100vh - var(--hh) - 24px);overflow-y:auto;scrollbar-width:thin}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tab{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;font:600 15px var(--body);padding:10px 12px;border:0;border-left:3px solid transparent;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.tab:hover{background:var(--bg);color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);background:var(--cream);border-left-color:var(--accent)}
+.tab small{font-weight:500;font-variant-numeric:tabular-nums;opacity:.7}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@media (max-width:859px){
+.layout{display:block}
+.catnav{border:0;border-bottom:1px solid var(--line);border-top:1px solid var(--line);border-radius:0;margin:0 -16px;padding:0 16px;top:var(--hh);max-height:none;overflow:visible;z-index:20}
+.tabs{flex-direction:row;gap:4px;overflow-x:auto;position:relative}
+.tab{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 14px}
+.tab small{margin-left:4px}
+.tab[aria-selected="true"]{background:none;border-bottom-color:var(--accent)}
+}
 .tools{padding:16px 0 0;display:grid;gap:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .search{flex:1 1 220px;min-width:0;padding:11px 12px;font:16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
@@ -53,8 +65,9 @@
 <body>
 {{HEADER}}
 <div class="wrap pagehead"><h1>Tooted</h1></div>
-<div class="catnav"><div class="wrap"><nav class="tabs" role="tablist" aria-label="Kategooriad" id="tabs"></nav></div></div>
-<main class="wrap">
+<div class="wrap layout">
+<aside class="catnav"><nav class="tabs" role="tablist" aria-label="Kategooriad" id="tabs"></nav></aside>
+<main>
   <section class="tools" aria-label="Filtrid">
     <div class="row">
       <label for="q" style="display:none">Otsi</label>
@@ -72,6 +85,7 @@
   <div class="grid" id="grid"></div>
   <div class="note">Osta Yagast või kirjuta meile ja saadame arve, siis Yaga tasu ei lisandu. Saatmine Unisendi pakiautomaati 2,02&nbsp;€. <a href="index.html#kontakt">Kontakt</a></div>
 </main>
+</div>
 {{FOOTER}}
 <script>
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -94,7 +108,7 @@ function renderGrid(){let l=ITEMS.filter(x=>x.cat===st.cat&&(!st.brand||x.brand=
 if(st.sort==="asc")l.sort((a,b)=>a.p-b.p||a.t.localeCompare(b.t));else if(st.sort==="desc")l.sort((a,b)=>b.p-a.p||a.t.localeCompare(b.t));else l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.t.localeCompare(b.t));
 $("count").textContent=l.length+" toodet";
 $("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(x.c)}</span></div><div class="acts"><a class="buy" href="${SITE.yaga}/toode/${x.s}" target="_blank" rel="noopener">Osta Yagas</a><a class="ask" href="${askUrl(x)}">Küsi arvet</a></div></div></article>`).join(""):`<div class="empty">Sellist toodet ei leitud.</div>`}
-function scrollTab(){const nav=$("tabs"),t=nav.querySelector('.tab[aria-selected="true"]');if(!t)return;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;nav.scrollTo({left:Math.max(0,t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2),behavior:reduce?"auto":"smooth"})}
+function scrollTab(){const nav=$("tabs"),t=nav.querySelector('.tab[aria-selected="true"]');if(!t)return;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,b=reduce?"auto":"smooth";if(matchMedia("(max-width:859px)").matches){nav.scrollTo({left:Math.max(0,t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2),behavior:b})}else{const a=nav.parentElement;if(t.offsetTop<a.scrollTop||t.offsetTop+t.offsetHeight>a.scrollTop+a.clientHeight)a.scrollTo({top:Math.max(0,t.offsetTop-a.clientHeight/2),behavior:b})}}
 function renderAll(){renderTabs();renderChips();renderGrid();scrollTab()}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;st.cat=b.dataset.id;st.brand=null;history.replaceState(null,"","#"+st.cat);renderAll();if(e.detail===0)$("tabs").querySelector('.tab[aria-selected="true"]')?.focus({preventScroll:true})});
 window.addEventListener("hashchange",()=>{st.cat=fromHash();st.brand=null;renderAll()});
