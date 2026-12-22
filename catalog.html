@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="et">
 <head>
-<title>Tooted – AikuHome</title>
+<title data-i="t_cat">Tooted – AikuHome</title>
 <meta property="og:title" content="Tooted – AikuHome">
 <meta property="og:description" content="Triikrauad, veekeetjad, blenderid, kohvimasinad, lambid ja palju muud. Osta Yagast või otse arvega.">
 <meta property="og:image" content="{{LOGO}}">
@@ -27,12 +27,13 @@
 .tab:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 @media (max-width:859px){
 .layout{display:block}
-.catnav{border:0;border-bottom:1px solid var(--line);border-top:1px solid var(--line);border-radius:0;margin:0 -16px;padding:0 16px;top:var(--hh);max-height:none;overflow:visible;z-index:20}
+.catnav{position:static;border:0;border-bottom:1px solid var(--line);border-top:1px solid var(--line);border-radius:0;margin:0 -16px;padding:0 16px;max-height:none;overflow:visible}
 .tabs{flex-direction:row;gap:4px;overflow-x:auto;position:relative}
 .tab{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 14px}
 .tab small{margin-left:4px}
 .tab[aria-selected="true"]{background:none;border-bottom-color:var(--accent)}
 }
+
 .tools{padding:16px 0 0;display:grid;gap:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .search{flex:1 1 220px;min-width:0;padding:11px 12px;font:16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
@@ -60,32 +61,54 @@
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .note{margin-top:26px;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);color:var(--muted);font-size:15px}
 .note a{color:var(--accent);font-weight:600}
+/* Mobiil: 2 toodet kõrvuti, et ühel ekraanil oleks rohkem tooteid */
+@media (max-width:600px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.body{padding:9px;gap:6px}
+.title{font-size:13px;line-height:1.25}
+.meta{flex-wrap:wrap;gap:4px}
+.price{font-size:18px}
+.pill{font-size:11px;padding:2px 7px}
+.buy{padding:9px 6px;font-size:14px}
+.ask{padding:7px 6px;font-size:13px}
+.acts{gap:6px}
+.chips{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none}
+.tools{gap:8px;padding-top:12px;grid-template-columns:minmax(0,1fr)}
+.row{flex-wrap:nowrap;gap:8px}
+.search{flex:1 1 0;padding:10px}
+.sort{flex:0 0 auto;max-width:44%;padding:10px 6px;font-size:14px}
+}
+.up{position:fixed;right:14px;bottom:14px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 22px var(--body);line-height:1;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.5)}
+@media (min-width:860px){.up{display:none}}
 </style>
 </head>
 <body>
 {{HEADER}}
-<div class="wrap pagehead"><h1>Tooted</h1></div>
+<div class="wrap pagehead"><h1 data-i="products">Tooted</h1></div>
 <div class="wrap layout">
 <aside class="catnav"><nav class="tabs" role="tablist" aria-label="Kategooriad" id="tabs"></nav></aside>
 <main>
   <section class="tools" aria-label="Filtrid">
     <div class="row">
       <label for="q" style="display:none">Otsi</label>
-      <input id="q" class="search" type="search" placeholder="Otsi mudelit, nt Rowenta DX1635">
+      <input id="q" class="search" type="search" data-ip="search_ph" placeholder="Otsi, nt Rowenta">
       <label for="sort" style="display:none">Järjestus</label>
       <select id="sort" class="sort">
-        <option value="brand">Mark A–Z</option>
-        <option value="asc">Hind: odavamad enne</option>
-        <option value="desc">Hind: kallimad enne</option>
+        <option value="brand" data-i="sort_brand">Mark A–Z</option>
+        <option value="asc" data-i="sort_asc">Hind: odavamad enne</option>
+        <option value="desc" data-i="sort_desc">Hind: kallimad enne</option>
       </select>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Margid"></div>
     <div class="count" id="count" aria-live="polite"></div>
   </section>
   <div class="grid" id="grid"></div>
-  <div class="note">Osta Yagast või kirjuta meile ja saadame arve, siis Yaga tasu ei lisandu. Saatmine Unisendi pakiautomaati 2,02&nbsp;€. <a href="index.html#kontakt">Kontakt</a></div>
+  <div class="note" data-ih="cat_note">Osta Yagast või kirjuta meile ja saadame arve, siis Yaga tasu ei lisandu. Saatmine Unisendi pakiautomaati 2,02&nbsp;€. <a href="index.html#kontakt">Kontakt</a></div>
 </main>
 </div>
+<button type="button" id="up" class="up" hidden data-aria="toTop" aria-label="Tagasi kategooriate juurde">↑</button>
 {{FOOTER}}
 <script>
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -99,15 +122,15 @@ const fromHash=()=>{const h=location.hash.slice(1);return CATS.some(c=>c.id===h)
 const st={cat:fromHash(),brand:null,q:"",sort:"brand"};
 const $=id=>document.getElementById(id);
 function fmt(p){return (p%1?p.toFixed(2).replace(".",","):p)+" €"}
-function renderTabs(){$("tabs").innerHTML=CATS.map(c=>{const n=ITEMS.filter(x=>x.cat===c.id).length;return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${st.cat===c.id}">${c.name}<small>${n}</small></button>`}).join("")}
-function renderChips(){const list=ITEMS.filter(x=>x.cat===st.cat);const counts={};list.forEach(x=>counts[x.brand]=(counts[x.brand]||0)+1);const bs=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);$("chips").innerHTML=`<button class="chip" data-b="" aria-pressed="${!st.brand}">Kõik <span class="n">${list.length}</span></button>`+bs.map(b=>`<button class="chip" data-b="${esc(b)}" aria-pressed="${st.brand===b}">${esc(b)} <span class="n">${counts[b]}</span></button>`).join("")}
+function renderTabs(){$("tabs").innerHTML=CATS.map(c=>{const n=ITEMS.filter(x=>x.cat===c.id).length;return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${st.cat===c.id}">${I18N.cat(c)}<small>${n}</small></button>`}).join("")}
+function renderChips(){const list=ITEMS.filter(x=>x.cat===st.cat);const counts={};list.forEach(x=>counts[x.brand]=(counts[x.brand]||0)+1);const bs=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);$("chips").innerHTML=`<button class="chip" data-b="" aria-pressed="${!st.brand}">${I18N.t("all")} <span class="n">${list.length}</span></button>`+bs.map(b=>`<button class="chip" data-b="${esc(b)}" aria-pressed="${st.brand===b}">${b==="Muu"?I18N.t("other"):esc(b)} <span class="n">${counts[b]}</span></button>`).join("")}
 function pillClass(c){return c==="Uus"||c==="Uueväärne"?"new":c==="Keskmine"?"mid":""}
-function askUrl(x){return "mailto:"+SITE.email+"?subject="+encodeURIComponent("Arve: "+x.t)+"&body="+encodeURIComponent("Tere! Soovin arvet tootele: "+x.t+"\n"+SITE.yaga+"/toode/"+x.s+"\n")}
+function askUrl(x){return "mailto:"+SITE.email+"?subject="+encodeURIComponent(I18N.t("inv_subj")+x.t)+"&body="+encodeURIComponent(I18N.t("inv_body")+x.t+"\n"+SITE.yaga+"/toode/"+x.s+"\n")}
 function matchQ(x){const w=st.q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return true;const h=(x.t+" "+x.brand+" "+x.c).toLowerCase();return w.every(s=>h.includes(s))}
 function renderGrid(){let l=ITEMS.filter(x=>x.cat===st.cat&&(!st.brand||x.brand===st.brand)&&matchQ(x));
 if(st.sort==="asc")l.sort((a,b)=>a.p-b.p||a.t.localeCompare(b.t));else if(st.sort==="desc")l.sort((a,b)=>b.p-a.p||a.t.localeCompare(b.t));else l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.t.localeCompare(b.t));
-$("count").textContent=l.length+" toodet";
-$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(x.c)}</span></div><div class="acts"><a class="buy" href="${SITE.yaga}/toode/${x.s}" target="_blank" rel="noopener">Osta Yagas</a><a class="ask" href="${askUrl(x)}">Küsi arvet</a></div></div></article>`).join(""):`<div class="empty">Sellist toodet ei leitud.</div>`}
+$("count").textContent=I18N.n(l.length);
+$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(I18N.cond(x.c))}</span></div><div class="acts"><a class="buy" href="${SITE.yaga}/toode/${x.s}" target="_blank" rel="noopener">${I18N.t("buy")}</a><a class="ask" href="${askUrl(x)}">${I18N.t("ask")}</a></div></div></article>`).join(""):`<div class="empty">${I18N.t("none")}</div>`}
 function scrollTab(){const nav=$("tabs"),t=nav.querySelector('.tab[aria-selected="true"]');if(!t)return;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,b=reduce?"auto":"smooth";if(matchMedia("(max-width:859px)").matches){nav.scrollTo({left:Math.max(0,t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2),behavior:b})}else{const a=nav.parentElement;if(t.offsetTop<a.scrollTop||t.offsetTop+t.offsetHeight>a.scrollTop+a.clientHeight)a.scrollTo({top:Math.max(0,t.offsetTop-a.clientHeight/2),behavior:b})}}
 function renderAll(){renderTabs();renderChips();renderGrid();scrollTab()}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;st.cat=b.dataset.id;st.brand=null;history.replaceState(null,"","#"+st.cat);renderAll();if(e.detail===0)$("tabs").querySelector('.tab[aria-selected="true"]')?.focus({preventScroll:true})});
@@ -116,6 +139,8 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)
 $("q").addEventListener("input",e=>{st.q=e.target.value;renderGrid()});
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;renderGrid()});
 renderAll();
+I18N.onChange(renderAll);
+(function(){const u=$("up");addEventListener("scroll",()=>{u.hidden=scrollY<700},{passive:true});u.hidden=true;u.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))})();
 </script>
 </body>
 </html>

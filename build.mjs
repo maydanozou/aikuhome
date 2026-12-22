@@ -83,7 +83,7 @@ const tokens = {
   "{{FACEBOOK}}": SITE.facebook, "{{YAGA}}": SITE.yaga, "{{AIKUPRINT}}": SITE.aikuprint, "{{SITE_URL}}": SITE.url, "{{LOGO_ABS}}": ogLogo,
 };
 const compose = html => {
-  html = html.replace(/(property="og:image" content=")\{\{LOGO\}\}/g, `$1${ogLogo}`).replace("{{CSS}}", read("shared.css")).replace("{{HEADER}}", read("header.html")).replace("{{FOOTER}}", read("footer.html")).replaceAll("{{LOGO}}", logo).replace("{{WEB3FORMS_KEY}}", key);
+  html = html.replace(/(property="og:image" content=")\{\{LOGO\}\}/g, `$1${ogLogo}`).replace("{{CSS}}", read("shared.css")).replace("{{HEADER}}", read("header.html")).replace("{{FOOTER}}", read("footer.html")).replace("{{I18N}}", () => read("i18n.js")).replaceAll("{{LOGO}}", logo).replace("{{WEB3FORMS_KEY}}", key);
   for (const [k, v] of Object.entries(tokens)) html = html.replaceAll(k, v);
   return html;
 };

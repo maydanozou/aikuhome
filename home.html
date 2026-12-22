@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="et">
 <head>
-<title>AikuHome – kodumasinad soodsa hinnaga</title>
+<title data-i="t_home">AikuHome – kodumasinad soodsa hinnaga</title>
 <meta name="description" content="AikuHome: triikrauad, veekeetjad, blenderid, kohvimasinad ja muud kodumasinad soodsa hinnaga. Testitud ja töökorras. Osta Yagast või otse arvega. Tallinn.">
 <meta property="og:title" content="AikuHome – kodumasinad soodsa hinnaga">
 <meta property="og:description" content="Testitud ja töökorras kodumasinad. Osta Yagast või otse arvega.">
@@ -35,6 +35,7 @@ section.blk{padding:34px 0 0;scroll-margin-top:calc(var(--hh) + 8px)}
 section.blk>.wrap>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
 section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
 .tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .tx{padding:9px 11px 11px}.tile b{font-size:14px}}
 .tile{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px -16px rgba(29,58,79,.5)}
 .tile .im{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;position:relative}
@@ -76,61 +77,61 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
 {{HEADER}}
 <section class="hero"><div class="wrap two">
   <div>
-    <h1>Kodumasinad <em>soodsa hinnaga</em></h1>
-    <p class="lead">Tagastatud ja avatud pakendiga kodumasinad: triikrauad, veekeetjad, blenderid, kohvimasinad ja muud tarbeesemed. Kõik testitud ja töökorras. Osta Yagast või otse arvega.</p>
-    <div class="acts"><a class="btn" href="tooted.html">Vaata tooteid</a><a class="btn ghost" href="#kuidas-osta">Kuidas osta</a></div>
+    <h1 data-ih="h1">Kodumasinad <em>soodsa hinnaga</em></h1>
+    <p class="lead" data-i="lead">Tagastatud ja avatud pakendiga kodumasinad: triikrauad, veekeetjad, blenderid, kohvimasinad ja muud tarbeesemed. Kõik testitud ja töökorras. Osta Yagast või otse arvega.</p>
+    <div class="acts"><a class="btn" href="tooted.html" data-i="see">Vaata tooteid</a><a class="btn ghost" href="#kuidas-osta" data-i="how">Kuidas osta</a></div>
   </div>
   <div class="hero-logo"><img src="{{LOGO}}" alt="AikuHome logo"></div>
 </div>
 <div class="wrap"><div class="trust">
-  <div><b>750+</b><span>müüdud toodet Yagas</span></div>
-  <div><b>5,0 <i>★</i></b><span>120 ostja hinnangut</span></div>
-  <div><b>Testitud</b><span>kõik tooted töökorras</span></div>
-  <div><b>Tallinn</b><span>kätte saab ka Haaberstis</span></div>
+  <div><b>750+</b><span data-i="tr1">müüdud toodet Yagas</span></div>
+  <div><b>5,0 <i>★</i></b><span data-i="tr2">120 ostja hinnangut</span></div>
+  <div><b data-i="tr3b">Testitud</b><span data-i="tr3">kõik tooted töökorras</span></div>
+  <div><b>Tallinn</b><span data-i="tr4">kätte saab ka Haaberstis</span></div>
 </div></div></section>
 
 <section class="blk" id="tooted"><div class="wrap">
-  <h2>Vaata tooteid</h2>
-  <p class="sub">Vali kategooria ja vaata kõiki saadaolevaid tooteid.</p>
+  <h2 data-i="pick_h">Vaata tooteid</h2>
+  <p class="sub" data-i="pick_sub">Vali kategooria ja vaata kõiki saadaolevaid tooteid.</p>
   <div class="tiles" id="tiles"></div>
-  <div class="more"><a class="btn" href="tooted.html">Kõik tooted</a></div>
+  <div class="more"><a class="btn" href="tooted.html" data-i="all_products">Kõik tooted</a></div>
 </div></section>
 
 <section class="blk" id="kuidas-osta"><div class="wrap">
-  <h2>Kuidas osta</h2>
-  <p class="sub">Kaks võimalust, saatmine on mõlemal juhul sama.</p>
+  <h2 data-i="how">Kuidas osta</h2>
+  <p class="sub" data-i="how_sub">Kaks võimalust, saatmine on mõlemal juhul sama.</p>
   <div class="steps">
-    <div class="step"><span class="tag">Variant 1</span><b>Osta Yagast</b><p>Vali toode ja vajuta „Osta Yagas“. Tellimus, makse ja ostukaitse käivad läbi Yaga.</p></div>
-    <div class="step"><span class="tag">Variant 2</span><b>Osta otse arvega (ilma Yaga tasuta)</b><p>Kirjuta meile <a href="#kontakt">kontaktivormi</a>, e-posti või WhatsAppi kaudu. Saadame arve ja lepime ostu kokku otse.</p></div>
+    <div class="step"><span class="tag" data-i="v1">Variant 1</span><b data-i="v1h">Osta Yagast</b><p data-i="v1p">Vali toode ja vajuta „Osta Yagas“. Tellimus, makse ja ostukaitse käivad läbi Yaga.</p></div>
+    <div class="step"><span class="tag" data-i="v2">Variant 2</span><b data-i="v2h">Osta otse arvega (ilma Yaga tasuta)</b><p data-ih="v2p">Kirjuta meile <a href="#kontakt">kontaktivormi</a>, e-posti või WhatsAppi kaudu. Saadame arve ja lepime ostu kokku otse.</p></div>
   </div>
-  <div class="ship"><b>Saatmine</b> mõlemal juhul Unisendi pakiautomaati hinnaga 2,02&nbsp;€. Soovi korral saab toote kätte ka Haaberstis, Tallinnas.</div>
+  <div class="ship" data-ih="ship"><b>Saatmine</b> mõlemal juhul Unisendi pakiautomaati hinnaga 2,02&nbsp;€. Soovi korral saab toote kätte ka Haaberstis, Tallinnas.</div>
 </div></section>
 
 <section class="blk" id="kontakt"><div class="wrap">
-  <h2>Kontakt</h2>
-  <p class="sub">Küsimus, arve soov või vaja toote kohta rohkem fotosid? Kirjuta meile.</p>
+  <h2 data-i="c_h">Kontakt</h2>
+  <p class="sub" data-i="c_sub">Küsimus, arve soov või vaja toote kohta rohkem fotosid? Kirjuta meile.</p>
   <div class="contact-grid">
     <div class="box" id="formbox" hidden>
-      <h3>Saada sõnum</h3>
-      <p>Lisa palun toote nimi või Yaga link.</p>
+      <h3 data-i="fm_h">Saada sõnum</h3>
+      <p data-i="fm_p">Lisa palun toote nimi või Yaga link.</p>
       <form id="cform">
         <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off">
-        <label for="cn">Nimi</label><input id="cn" name="name" required>
-        <label for="ce">E-post</label><input id="ce" name="email" type="email" required>
-        <label for="cm">Sõnum</label><textarea id="cm" name="message" required placeholder="Nt: Soovin osta [toote nimi või Yaga link] ja palun arvet."></textarea>
-        <button type="submit">Saada</button>
+        <label for="cn" data-i="fm_name">Nimi</label><input id="cn" name="name" required>
+        <label for="ce" data-i="fm_mail">E-post</label><input id="ce" name="email" type="email" required>
+        <label for="cm" data-i="fm_msg">Sõnum</label><textarea id="cm" name="message" required data-ip="fm_ph" placeholder="Nt: Soovin osta [toote nimi või Yaga link] ja palun arvet."></textarea>
+        <button type="submit" data-i="fm_send">Saada</button>
         <div class="msg" id="cmsg" role="status"></div>
-        <p class="fine">Arve- ja küsimuspäringutele vastame e-posti teel. Saatmine: Unisend 2,02&nbsp;€ või kättesaamine kohapeal (Haabersti, Tallinn).</p>
+        <p class="fine" data-ih="fm_fine">Arve- ja küsimuspäringutele vastame e-posti teel. Saatmine: Unisend 2,02&nbsp;€ või kättesaamine kohapeal (Haabersti, Tallinn).</p>
       </form>
     </div>
     <div class="box">
-      <h3>Võta ühendust</h3>
-      <p>WhatsAppis saad küsida ka lisafotosid ja videot. Arve soovi korral kirjuta e-posti teel.</p>
+      <h3 data-i="ct_h">Võta ühendust</h3>
+      <p data-i="ct_p">WhatsAppis saad küsida ka lisafotosid ja videot. Arve soovi korral kirjuta e-posti teel.</p>
       <div class="ch">
         <a class="ch-a wa" href="{{WA_URL}}" target="_blank" rel="noopener"><b>WhatsApp</b><span>{{PHONE_TEXT}}</span></a>
-        <a class="ch-a" href="mailto:{{EMAIL}}?subject=Arve%20soov&amp;body=Tere!%20Soovin%20arvet%20tootele%3A%0A"><b>E-post</b><span>{{EMAIL}}</span></a>
-        <a class="ch-a" href="{{FACEBOOK}}" target="_blank" rel="noopener"><b>Facebook</b><span>Kirjuta meile Facebookis</span></a>
-        <a class="ch-a" href="tel:{{PHONE}}"><b>Helista</b><span>{{PHONE_TEXT}}</span></a>
+        <a class="ch-a" data-mail="{{EMAIL}}" href="mailto:{{EMAIL}}?subject=Arve%20soov&amp;body=Tere!%20Soovin%20arvet%20tootele%3A%0A"><b data-i="ct_mail">E-post</b><span>{{EMAIL}}</span></a>
+        <a class="ch-a" href="{{FACEBOOK}}" target="_blank" rel="noopener"><b>Facebook</b><span data-i="ct_fb">Kirjuta meile Facebookis</span></a>
+        <a class="ch-a" href="tel:{{PHONE}}"><b data-i="ct_call">Helista</b><span>{{PHONE_TEXT}}</span></a>
       </div>
     </div>
   </div>
@@ -139,11 +140,12 @@ section.blk>.wrap>p.sub{color:var(--muted);margin:0 0 18px}
 <script>
 const WEB3FORMS_KEY="{{WEB3FORMS_KEY}}";
 const CATINFO=/*__CATINFO__*/[];
-document.getElementById("tiles").innerHTML=CATINFO.map(c=>`<a class="tile" href="tooted.html#${c.id}"><div class="im">${c.s&&c.i?`<img loading="lazy" alt="" src="https://images.yaga.ee/${c.s}/${c.i}.jpeg?s=400" onerror="this.remove()">`:""}</div><div class="tx"><b>${c.name}</b><small>${c.n} toodet</small></div></a>`).join("");
+function renderTiles(){document.getElementById("tiles").innerHTML=CATINFO.map(c=>`<a class="tile" href="tooted.html#${c.id}"><div class="im">${c.s&&c.i?`<img loading="lazy" alt="" src="https://images.yaga.ee/${c.s}/${c.i}.jpeg?s=400" onerror="this.remove()">`:""}</div><div class="tx"><b>${I18N.cat(c)}</b><small>${I18N.n(c.n)}</small></div></a>`).join("")}
+renderTiles();I18N.onChange(renderTiles);
 (function(){if(!WEB3FORMS_KEY)return;document.getElementById("formbox").hidden=false;
 const f=document.getElementById("cform"),m=document.getElementById("cmsg");
-f.addEventListener("submit",async e=>{e.preventDefault();m.textContent="Saadan…";const d=Object.fromEntries(new FormData(f));d.access_key=WEB3FORMS_KEY;d.subject="AikuHome: arve / küsimus";d.from_name="AikuHome sait";
-try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});const j=await r.json();if(j.success){m.textContent="Aitäh! Saime sõnumi kätte ja vastame peagi.";f.reset()}else{m.textContent="Saatmine ebaõnnestus. Proovi hiljem uuesti."}}catch(x){m.textContent="Saatmine ebaõnnestus. Proovi hiljem uuesti."}})})();
+f.addEventListener("submit",async e=>{e.preventDefault();m.textContent=I18N.t("sending");const d=Object.fromEntries(new FormData(f));d.access_key=WEB3FORMS_KEY;d.subject="AikuHome: arve / küsimus";d.from_name="AikuHome sait";
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});const j=await r.json();if(j.success){m.textContent=I18N.t("sent");f.reset()}else{m.textContent=I18N.t("failed")}}catch(x){m.textContent=I18N.t("failed")}})})();
 </script>
 </body>
 </html>
