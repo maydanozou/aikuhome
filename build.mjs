@@ -59,7 +59,8 @@ for (const x of live) {
   const d = cache[x.slug]; if (!d || !d[0]) continue;
   const cat = classify(x.slug, d[0]); if (!cat) continue;
   const img = x.images?.[0]?.fileName?.replace(/\.jpe?g$/i, "") || "";
-  rows.push([x.slug, cut(d[0]), Number(x.price), d[1], img, cat]);
+  const la = x.listedAt ? Math.floor(Date.parse(x.listedAt) / 86400000) : 0;
+  rows.push([x.slug, cut(d[0]), Number(x.price), d[1], img, cat, Number.isFinite(la) ? la : 0]);
   counts[cat] = (counts[cat] || 0) + 1;
 }
 console.log("saidil:", rows.length, JSON.stringify(counts));

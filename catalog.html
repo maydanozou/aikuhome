@@ -82,6 +82,41 @@
 }
 .up{position:fixed;right:14px;bottom:14px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font:700 22px var(--body);line-height:1;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.5)}
 @media (min-width:860px){.up{display:none}}
+
+/* Värske silt, korv ja tellimusvorm */
+.ph{position:relative}
+.fresh{position:absolute;top:8px;left:8px;background:var(--navy);color:var(--card);font:700 11px var(--body);padding:3px 8px;border-radius:999px;z-index:1}
+.ask{background:var(--card);cursor:pointer;font-family:inherit}
+.ask[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.cartbtn{position:fixed;right:14px;bottom:14px;z-index:41;border:0;border-radius:999px;background:var(--navy);color:var(--card);font:700 15px var(--body);padding:13px 18px;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.5)}
+.cartbtn b{display:inline-block;min-width:22px;padding:1px 6px;margin-left:6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px}
+.cartbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.up{bottom:74px}
+dialog.order{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+dialog.order::backdrop{background:rgba(20,30,40,.55)}
+.oform{padding:20px 20px 22px;display:grid;gap:12px}
+.oform h2{font-size:22px;margin:0}
+.oform .intro{color:var(--muted);font-size:14px;margin:0}
+.oclose{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
+.olist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.olist li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.olist button{border:0;background:none;color:var(--accent);font:600 13px var(--body);cursor:pointer;padding:2px 4px}
+.osum{display:grid;gap:2px;font-size:14px;color:var(--muted)}
+.osum b{color:var(--ink)}
+.oform label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.oform input[type=text],.oform input[type=email],.oform input[type=tel],.oform select,.oform textarea{font:400 16px var(--body);padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.oform textarea{min-height:64px;resize:vertical}
+.oform .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.oform .chk input{margin-top:3px}
+.oform details{font-size:13px;color:var(--muted)}
+.oform summary{cursor:pointer;font-weight:600}
+.oform .go{border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 16px var(--body);padding:13px;cursor:pointer}
+.oform .go[disabled]{opacity:.6;cursor:wait}
+.omsg{min-height:20px;font-size:14px}
+.oform a.find{color:var(--accent);font-weight:600;font-size:13px}
+.oform [hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:600px){.cartbtn{padding:12px 15px}.up{bottom:72px}}
 </style>
 </head>
 <body>
@@ -109,14 +144,39 @@
 </main>
 </div>
 <button type="button" id="up" class="up" hidden data-aria="toTop" aria-label="Tagasi kategooriate juurde">↑</button>
+<button type="button" id="cartbtn" class="cartbtn" hidden><span data-i="cart">Korv</span><b id="cartn">0</b></button>
+<dialog id="order" class="order" aria-labelledby="oh">
+<form id="oform" class="oform" method="dialog" novalidate>
+<button type="button" class="oclose" id="oclose" data-aria="o_close" aria-label="Sulge">×</button>
+<h2 id="oh" data-i="o_h">Telli arvega</h2>
+<p class="intro" data-i="o_intro">Täida andmed. Saadame arve ja maksejuhised e-postile, Yaga tasu ei lisandu. Maksad alles arve saamisel.</p>
+<ul class="olist" id="olist"></ul>
+<div class="osum" id="osum"></div>
+<label><span data-i="o_name">Nimi</span><input type="text" id="o_name" name="name" autocomplete="name" required></label>
+<label><span data-i="o_mail">E-post</span><input type="email" id="o_mail" name="email" autocomplete="email" required></label>
+<label><span data-i="o_phone">Telefon</span><input type="tel" id="o_phone" name="phone" autocomplete="tel" required></label>
+<label><span data-i="o_deliv">Kättesaamine</span><select id="o_deliv"><option value="locker" data-i="d_locker">Unisendi pakiautomaat (2,02 €)</option><option value="pickup" data-i="d_pickup">Tulen ise järele (Haabersti, Tallinn)</option><option value="addr" data-i="d_addr">Muu aadress</option></select></label>
+<label id="o_addrw"><span id="o_addrl" data-i="o_locker">Pakiautomaat (nimi või aadress)</span><input type="text" id="o_addr" name="address" autocomplete="street-address"></label>
+<a class="find" id="o_find" href="https://www.unisend.ee/" target="_blank" rel="noopener" data-i="o_find">Leia pakiautomaat: Unisend.ee</a>
+<label><span data-i="o_note">Märkus (valikuline)</span><textarea id="o_note" name="note"></textarea></label>
+<input type="text" class="hp" id="o_hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" id="o_ok" required><span data-i="o_consent">Nõustun, et mu andmeid kasutatakse selle tellimuse töötlemiseks.</span></label>
+<details><summary data-i="o_priv_sum">Andmekaitse</summary><p data-i="o_priv">Vastutav töötleja on Maydanoz OÜ (reg. kood 17107890). Kasutame sinu nime, e-posti, telefoni ja kohaletoimetamise andmeid ainult tellimuse töötlemiseks, arve koostamiseks ja saatmiseks. Andmed jõuavad meieni e-postiga ja saatmiseks edastame vajalikud andmed Unisendile. Arveid säilitame seaduses nõutud aja, muud andmed kustutame, kui neid enam vaja pole. Andmete ülevaate, parandamise või kustutamise saad küsida aadressil maydanozou@gmail.com.</p></details>
+<button type="submit" class="go" id="o_go" data-i="o_send">Saada tellimus</button>
+<div class="omsg" id="omsg" role="status" aria-live="polite"></div>
+</form>
+</dialog>
 {{FOOTER}}
 <script>
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const SITE=/*__SITE__*/{};
+const WEB3FORMS_KEY="{{WEB3FORMS_KEY}}";
 const DATA=/*__DATA__*/[];
 const BRANDS=["Ariete","Braun","Philips","Tefal","Rowenta","Russell Hobbs","Imetec","Calor","Girmi","Severin","Easyou","Tower","AEG","SteamOne","Senya","Zeegma","Alpina","Adler","Viafexna","Bosch","Moulinex","Cecotec","Bestron","Princess","Tristar","Domo","Black+Decker","Beper","Behome","Kenwood","Emsa","Mepal","Bialetti","Tognana","Melitta","NutriBullet","Ninja","Hunter","Trixie","Emerio","Lagrange","Amazon Basics","Olega","Grifema","Krups","Clatronic","H.Koenig","Savlot","Petcare","Bear","SEB","Taurus","Zilan","Little Balance"];
 function brandOf(t){return BRANDS.find(b=>t.toLowerCase().startsWith(b.toLowerCase()))||"Muu"}
-const ITEMS=DATA.map(([s,t,p,c,i,cat])=>({s,t,p,c,i,cat,brand:brandOf(t)}));
+const TODAY=Math.floor(Date.now()/864e5);
+const ITEMS=DATA.map(([s,t,p,c,i,cat,l])=>({s,t,p,c,i,cat,l:l||0,brand:brandOf(t)}));
+const BYSLUG=Object.fromEntries(ITEMS.map(x=>[x.s,x]));
 const CATS=/*__CATS__*/[].filter(c=>ITEMS.some(x=>x.cat===c.id));
 const fromHash=()=>{const h=location.hash.slice(1);return CATS.some(c=>c.id===h)?h:(CATS[0]?.id||"")};
 const st={cat:fromHash(),brand:null,q:"",sort:"brand"};
@@ -130,7 +190,7 @@ function matchQ(x){const w=st.q.toLowerCase().split(/\s+/).filter(Boolean);if(!w
 function renderGrid(){let l=ITEMS.filter(x=>x.cat===st.cat&&(!st.brand||x.brand===st.brand)&&matchQ(x));
 if(st.sort==="asc")l.sort((a,b)=>a.p-b.p||a.t.localeCompare(b.t));else if(st.sort==="desc")l.sort((a,b)=>b.p-a.p||a.t.localeCompare(b.t));else l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.t.localeCompare(b.t));
 $("count").textContent=I18N.n(l.length);
-$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph"><span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(I18N.cond(x.c))}</span></div><div class="acts"><a class="buy" href="${SITE.yaga}/toode/${x.s}" target="_blank" rel="noopener">${I18N.t("buy")}</a><a class="ask" href="${askUrl(x)}">${I18N.t("ask")}</a></div></div></article>`).join(""):`<div class="empty">${I18N.t("none")}</div>`}
+$("grid").innerHTML=l.length?l.map(x=>`<article class="card"><div class="ph">${x.l&&TODAY-x.l<=7?`<span class="fresh">${I18N.t("fresh")}</span>`:""}<span aria-hidden="true">${x.brand[0]}</span><img loading="lazy" alt="${esc(x.t)}" src="https://images.yaga.ee/${x.s}/${x.i}.jpeg?s=400" onerror="this.remove()"></div><div class="body"><h3 class="title">${esc(x.t)}</h3><div class="meta"><span class="price">${fmt(x.p)}</span><span class="pill ${pillClass(x.c)}">${esc(I18N.cond(x.c))}</span></div><div class="acts"><a class="buy" href="${SITE.yaga}/toode/${x.s}" target="_blank" rel="noopener">${I18N.t("buy")}</a><button type="button" class="ask" data-s="${x.s}" aria-pressed="${inCart(x.s)}">${inCart(x.s)?I18N.t("in_cart"):I18N.t("add")}</button></div></div></article>`).join(""):`<div class="empty">${I18N.t("none")}</div>`}
 function scrollTab(){const nav=$("tabs"),t=nav.querySelector('.tab[aria-selected="true"]');if(!t)return;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,b=reduce?"auto":"smooth";if(matchMedia("(max-width:859px)").matches){nav.scrollTo({left:Math.max(0,t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2),behavior:b})}else{const a=nav.parentElement;if(t.offsetTop<a.scrollTop||t.offsetTop+t.offsetHeight>a.scrollTop+a.clientHeight)a.scrollTo({top:Math.max(0,t.offsetTop-a.clientHeight/2),behavior:b})}}
 function renderAll(){renderTabs();renderChips();renderGrid();scrollTab()}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;st.cat=b.dataset.id;st.brand=null;history.replaceState(null,"","#"+st.cat);renderAll();if(e.detail===0)$("tabs").querySelector('.tab[aria-selected="true"]')?.focus({preventScroll:true})});
@@ -138,8 +198,62 @@ window.addEventListener("hashchange",()=>{st.cat=fromHash();st.brand=null;render
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.brand=b.dataset.b||null;renderChips();renderGrid();if(e.detail===0)$("chips").querySelector('.chip[aria-pressed="true"]')?.focus({preventScroll:true})});
 $("q").addEventListener("input",e=>{st.q=e.target.value;renderGrid()});
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;renderGrid()});
+
+/* ---- Korv ja tellimus ---- */
+const CK="aikuhome_cart";
+let cart=[],goneNote=false;
+try{cart=JSON.parse(localStorage.getItem(CK)||"[]")}catch(e){}
+if(!Array.isArray(cart))cart=[];
+{const n=cart.length;cart=[...new Set(cart)].filter(s=>BYSLUG[s]);goneNote=cart.length<n}
+function saveCart(){try{localStorage.setItem(CK,JSON.stringify(cart))}catch(e){}}
+function inCart(s){return cart.includes(s)}
+function updCart(){$("cartn").textContent=cart.length;$("cartbtn").hidden=!cart.length}
+const dlg=$("order");
+const nl=s=>String(s).replace(/\s*[\r\n]+\s*/g," / ").trim();
+function openOrder(){$("omsg").textContent=goneNote?I18N.t("o_gone"):"";goneNote=false;$("o_go").disabled=false;renderOrder();if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute("open","")}
+function closeOrder(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
+function deliv(){return $("o_deliv").value}
+function renderOrder(){
+ const items=cart.map(s=>BYSLUG[s]).filter(Boolean);
+ $("olist").innerHTML=items.length?items.map(x=>`<li><span>${esc(x.t)}</span><b>${fmt(x.p)}</b><button type="button" data-rm="${x.s}">${I18N.t("o_remove")}</button></li>`).join(""):`<li>${I18N.t("cart_empty")}</li>`;
+ const sum=items.reduce((a,x)=>a+x.p,0),d=deliv();
+ $("osum").innerHTML=`<div>${I18N.t("o_goods")}: <b>${fmt(sum)}</b></div><div>${I18N.t("o_ship")}: <b>${d==="locker"?"2,02 €":d==="pickup"?"0 €":I18N.t("o_tbd")}</b></div>`;
+ $("o_addrw").hidden=d==="pickup";$("o_find").hidden=d!=="locker";
+ $("o_addrl").textContent=I18N.t(d==="locker"?"o_locker":"o_addr");
+}
+function orderText(items,fd){
+ const sum=items.reduce((a,x)=>a+x.p,0);
+ return ["AIKUHOME_ORDER_v1","Date: "+new Date().toISOString(),"Name: "+nl(fd.name),"Email: "+nl(fd.email),"Phone: "+nl(fd.phone),"Delivery: "+fd.deliv,"Address: "+nl(fd.address),"Note: "+nl(fd.note),"Language: "+I18N.lang,"Items:"]
+  .concat(items.map((x,i)=>(i+1)+") "+nl(x.t)+" | "+x.p.toFixed(2)+" | "+x.s)).concat(["Goods total: "+sum.toFixed(2)]).join("\n");
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest(".ask");
+ if(a){const s=a.dataset.s;if(!inCart(s)){cart.push(s);saveCart()}updCart();renderGrid();openOrder();return}
+ const r=e.target.closest("[data-rm]");
+ if(r){cart=cart.filter(s=>s!==r.dataset.rm);saveCart();updCart();renderGrid();if(!cart.length)closeOrder();else renderOrder();return}
+ if(e.target===dlg)closeOrder();
+});
+$("cartbtn").addEventListener("click",openOrder);
+$("oclose").addEventListener("click",closeOrder);
+$("o_deliv").addEventListener("change",renderOrder);
+$("oform").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const m=$("omsg"),items=cart.map(s=>BYSLUG[s]).filter(Boolean);
+ if(!items.length)return;
+ const fd={name:$("o_name").value,email:$("o_mail").value,phone:$("o_phone").value,deliv:deliv(),address:deliv()==="pickup"?"":$("o_addr").value,note:$("o_note").value};
+ if(!$("oform").reportValidity())return;
+ if(fd.deliv!=="pickup"&&!fd.address.trim()){$("o_addr").focus();m.textContent=I18N.t(fd.deliv==="locker"?"o_locker":"o_addr")+" *";return}
+ if(!$("o_ok").checked){$("o_ok").focus();m.textContent=I18N.t("o_consent");return}
+ const done=()=>{cart=[];saveCart();updCart();renderGrid();$("olist").innerHTML="";$("osum").innerHTML="";$("o_go").disabled=true;m.textContent=I18N.t("o_sent")};
+ if($("o_hp").value){done();return}
+ const text=orderText(items,fd);
+ if(!WEB3FORMS_KEY){location.href="mailto:"+SITE.email+"?subject="+encodeURIComponent("AikuHome tellimus")+"&body="+encodeURIComponent(text);return}
+ $("o_go").disabled=true;m.textContent=I18N.t("sending");
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"AikuHome tellimus: "+items.length+" toodet / "+items.reduce((a,x)=>a+x.p,0).toFixed(2)+" EUR",from_name:"AikuHome sait",name:nl(fd.name),email:nl(fd.email),phone:nl(fd.phone),message:text,botcheck:""})});const j=await r.json();if(j.success)done();else{m.textContent=I18N.t("o_fail");$("o_go").disabled=false}}catch(x){m.textContent=I18N.t("o_fail");$("o_go").disabled=false}
+});
+updCart();
 renderAll();
-I18N.onChange(renderAll);
+I18N.onChange(()=>{renderAll();if(dlg.open)renderOrder()});
 (function(){const u=$("up");addEventListener("scroll",()=>{u.hidden=scrollY<700},{passive:true});u.hidden=true;u.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}))})();
 </script>
 </body>
