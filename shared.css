@@ -51,6 +51,6 @@ footer.site .wrap>div{line-height:1.7}
 @media (max-width:380px){.logo span{font-size:17px}.logo{gap:7px}}
 
 /* WhatsApp nupp */
-.wa{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;background:#25a244;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);text-decoration:none}
-.wa:hover{filter:brightness(1.08)}
-.wa:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.wafab{position:fixed;left:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;background:#25a244;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);text-decoration:none}
+.wafab:hover{filter:brightness(1.08)}
+.wafab:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
