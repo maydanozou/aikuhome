@@ -17,7 +17,7 @@ et:{
   o_priv_sum:"Andmekaitse", o_priv:"Vastutav töötleja on Maydanoz OÜ (reg. kood 17107890). Kasutame sinu nime, e-posti, telefoni ja kohaletoimetamise andmeid ainult tellimuse töötlemiseks, arve koostamiseks ja saatmiseks. Andmed jõuavad meieni e-postiga ja saatmiseks edastame vajalikud andmed Unisendile. Arveid säilitame seaduses nõutud aja, muud andmed kustutame, kui neid enam vaja pole. Andmete ülevaate, parandamise või kustutamise saad küsida aadressil maydanozou@gmail.com.",
   o_send:"Saada tellimus", o_goods:"Kaubad kokku", o_ship:"Saatmine", o_remove:"Eemalda", o_close:"Sulge", o_more:"Jätka ostlemist",
   o_sent:"Aitäh! Tellimus on kätte saadud. Saadame arve ja maksejuhised sinu e-postile.", o_fail:"Saatmine ebaõnnestus. Proovi hiljem uuesti või kirjuta e-postile.",
-  o_tbd:"kokkuleppel", o_gone:"Mõni toode korvis pole enam saadaval ja eemaldati.", wa:"WhatsApp",
+  o_tbd:"kokkuleppel", o_spam:"Kui kirja ei tule, vaata ka rämpsposti kausta. Arve saadame tavaliselt samal päeval.", o_recv:"Sinu tellimus", o_to:"Kättesaamine", o_gone:"Mõni toode korvis pole enam saadaval ja eemaldati.", wa:"WhatsApp",
   cond:{"Uus":"Uus","Uueväärne":"Uueväärne","Hea":"Hea","Keskmine":"Keskmine"},
   cats:{iron:"Triikrauad",steam:"Aurutid ja vertikaaltriikraud",kann:"Veekeetjad",blend:"Blenderid ja mikserid",kohv:"Kohvimasinad",tost:"Röstrid, grillid ja vahvlid",hakk:"Hakkijad",citrus:"Tsitruspressid",frit:"Fritüürid",tolm:"Tolmuimejad",termos:"Termosed ja pudelid",lamp:"Lambid",koer:"Koeratooted"}
 },
@@ -37,7 +37,7 @@ en:{
   o_priv_sum:"Privacy", o_priv:"The controller is Maydanoz OÜ (reg. code 17107890). We use your name, email, phone and delivery details only to process your order, prepare the invoice and ship the goods. The details reach us by email, and we pass the data needed for delivery to Unisend. We keep invoices for as long as the law requires and delete other data when it is no longer needed. You can ask for access, correction or deletion at maydanozou@gmail.com.",
   o_send:"Send order", o_goods:"Goods total", o_ship:"Shipping", o_remove:"Remove", o_close:"Close", o_more:"Keep shopping",
   o_sent:"Thank you! We received your order. We will email the invoice and payment instructions to you.", o_fail:"Sending failed. Please try again later or email us.",
-  o_tbd:"to be agreed", o_gone:"Some items in your cart are no longer available and were removed.", wa:"WhatsApp",
+  o_tbd:"to be agreed", o_spam:"If the email does not arrive, please check your spam folder. We usually send the invoice the same day.", o_recv:"Your order", o_to:"Delivery", o_gone:"Some items in your cart are no longer available and were removed.", wa:"WhatsApp",
   cond:{"Uus":"New","Uueväärne":"Like new","Hea":"Good","Keskmine":"Fair"},
   cats:{iron:"Irons",steam:"Steamers and vertical irons",kann:"Kettles",blend:"Blenders and mixers",kohv:"Coffee machines",tost:"Toasters, grills and waffle makers",hakk:"Choppers",citrus:"Citrus juicers",frit:"Deep fryers",tolm:"Vacuum cleaners",termos:"Thermoses and bottles",lamp:"Lamps",koer:"Dog products"},
   /* staatilised */
@@ -80,7 +80,7 @@ ru:{
   o_priv_sum:"Защита данных", o_priv:"Ответственный за обработку: Maydanoz OÜ (рег. код 17107890). Мы используем ваше имя, e-mail, телефон и данные доставки только для обработки заказа, выставления счёта и отправки. Данные поступают к нам по e-mail, а для доставки нужные данные передаются Unisend. Счета хранятся столько, сколько требует закон, остальные данные удаляются, когда они больше не нужны. Запросить доступ, исправление или удаление можно по адресу maydanozou@gmail.com.",
   o_send:"Отправить заказ", o_goods:"Товары", o_ship:"Доставка", o_remove:"Убрать", o_close:"Закрыть", o_more:"Продолжить покупки",
   o_sent:"Спасибо! Заказ получен. Мы вышлем счёт и инструкции по оплате на ваш e-mail.", o_fail:"Не удалось отправить. Попробуйте позже или напишите нам на e-mail.",
-  o_tbd:"по договорённости", o_gone:"Некоторые товары в корзине больше недоступны и были удалены.", wa:"WhatsApp",
+  o_tbd:"по договорённости", o_spam:"Если письмо не придёт, проверьте папку со спамом. Обычно мы отправляем счёт в тот же день.", o_recv:"Ваш заказ", o_to:"Получение", o_gone:"Некоторые товары в корзине больше недоступны и были удалены.", wa:"WhatsApp",
   cond:{"Uus":"Новый","Uueväärne":"Как новый","Hea":"Хорошее","Keskmine":"Среднее"},
   cats:{iron:"Утюги",steam:"Отпариватели и вертикальные утюги",kann:"Чайники",blend:"Блендеры и миксеры",kohv:"Кофемашины",tost:"Тостеры, грили и вафельницы",hakk:"Измельчители",citrus:"Соковыжималки для цитрусовых",frit:"Фритюрницы",tolm:"Пылесосы",termos:"Термосы и бутылки",lamp:"Лампы и светильники",koer:"Товары для собак"},
   t_home:"AikuHome – бытовая техника по выгодным ценам", t_cat:"Товары – AikuHome",

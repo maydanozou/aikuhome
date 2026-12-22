@@ -115,6 +115,11 @@ dialog.order::backdrop{background:rgba(20,30,40,.55)}
 .omsg{min-height:20px;font-size:14px}
 .oform a.find{color:var(--accent);font-weight:600;font-size:13px}
 .oform [hidden]{display:none!important}
+.oform.sent>.intro,.oform.sent>.olist,.oform.sent>.osum,.oform.sent>label,.oform.sent>details,.oform.sent>.go,.oform.sent>a.find{display:none}
+.osummary{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;background:var(--bg)}
+.osummary h3{margin:0 0 6px;font-size:15px}
+.osummary ul{margin:0 0 8px;padding-left:18px}
+.osummary .sp{color:var(--muted);font-size:13px;margin:8px 0 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:600px){.cartbtn{padding:12px 15px}.up{bottom:72px}}
 </style>
@@ -163,6 +168,7 @@ dialog.order::backdrop{background:rgba(20,30,40,.55)}
 <label class="chk"><input type="checkbox" id="o_ok" required><span data-i="o_consent">Nõustun, et mu andmeid kasutatakse selle tellimuse töötlemiseks.</span></label>
 <details><summary data-i="o_priv_sum">Andmekaitse</summary><p data-i="o_priv">Vastutav töötleja on Maydanoz OÜ (reg. kood 17107890). Kasutame sinu nime, e-posti, telefoni ja kohaletoimetamise andmeid ainult tellimuse töötlemiseks, arve koostamiseks ja saatmiseks. Andmed jõuavad meieni e-postiga ja saatmiseks edastame vajalikud andmed Unisendile. Arveid säilitame seaduses nõutud aja, muud andmed kustutame, kui neid enam vaja pole. Andmete ülevaate, parandamise või kustutamise saad küsida aadressil maydanozou@gmail.com.</p></details>
 <button type="submit" class="go" id="o_go" data-i="o_send">Saada tellimus</button>
+<div class="osummary" id="osummary" hidden></div>
 <div class="omsg" id="omsg" role="status" aria-live="polite"></div>
 </form>
 </dialog>
@@ -210,7 +216,7 @@ function inCart(s){return cart.includes(s)}
 function updCart(){$("cartn").textContent=cart.length;$("cartbtn").hidden=!cart.length}
 const dlg=$("order");
 const nl=s=>String(s).replace(/\s*[\r\n]+\s*/g," / ").trim();
-function openOrder(){$("omsg").textContent=goneNote?I18N.t("o_gone"):"";goneNote=false;$("o_go").disabled=false;renderOrder();if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute("open","")}
+function openOrder(){$("oform").classList.remove("sent");$("osummary").hidden=true;$("omsg").textContent=goneNote?I18N.t("o_gone"):"";goneNote=false;$("o_go").disabled=false;renderOrder();if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute("open","")}
 function closeOrder(){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}
 function deliv(){return $("o_deliv").value}
 function renderOrder(){
@@ -244,7 +250,10 @@ $("oform").addEventListener("submit",async e=>{
  if(!$("oform").reportValidity())return;
  if(fd.deliv!=="pickup"&&!fd.address.trim()){$("o_addr").focus();m.textContent=I18N.t(fd.deliv==="locker"?"o_locker":"o_addr")+" *";return}
  if(!$("o_ok").checked){$("o_ok").focus();m.textContent=I18N.t("o_consent");return}
- const done=()=>{cart=[];saveCart();updCart();renderGrid();$("olist").innerHTML="";$("osum").innerHTML="";$("o_go").disabled=true;m.textContent=I18N.t("o_sent")};
+ const done=()=>{const sum=items.reduce((a,x)=>a+x.p,0),d=fd.deliv,dl=d==="locker"?I18N.t("d_locker").replace(/\s*\(.*\)/,"")+": "+fd.address.trim():d==="pickup"?I18N.t("d_pickup"):I18N.t("d_addr")+": "+fd.address.trim();
+  $("osummary").innerHTML=`<h3>${I18N.t("o_recv")}</h3><ul>${items.map(x=>`<li>${esc(x.t)} – ${fmt(x.p)}</li>`).join("")}</ul><div>${I18N.t("o_goods")}: <b>${fmt(sum)}</b></div><div>${I18N.t("o_ship")}: <b>${d==="locker"?"2,02 €":d==="pickup"?"0 €":I18N.t("o_tbd")}</b></div><div>${I18N.t("o_to")}: ${esc(dl)}</div><div>${esc(fd.email)}</div><p class="sp">${I18N.t("o_spam")}</p>`;
+  $("osummary").hidden=false;$("oform").classList.add("sent");
+  cart=[];saveCart();updCart();renderGrid();$("o_go").disabled=true;m.textContent=I18N.t("o_sent")};
  if($("o_hp").value){done();return}
  const text=orderText(items,fd);
  if(!WEB3FORMS_KEY){location.href="mailto:"+SITE.email+"?subject="+encodeURIComponent("AikuHome tellimus")+"&body="+encodeURIComponent(text);return}
